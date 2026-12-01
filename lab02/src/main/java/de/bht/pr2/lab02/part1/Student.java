@@ -2,83 +2,152 @@ package de.bht.pr2.lab02.part1;
 
 public class Student {
 
-  public static final int TUITION_FEE = 312;
-  private String name = "";
-  private int registrationNumber = 0;
-  private String courseOfStudies = "";
+    //-------------------------------------------
+    // Attribute
+    private String name = "";
 
-  public Student(String data)
-      throws StudentParseException, RegistrationNumberException, WrongCourseOfStudiesException, NotPaidTuitionFeeException {
+    // Matrikelnummer
+    private int registrationNumber = 0;
 
-    String[] parts = data.split(",");
+    // Medieninformatik, Technische Informatik, Druck- und Medientechnik und Screen Based Media
+    private String courseOfStudies = "";
 
-    if (parts.length != 4) {
-      throw new StudentParseException("Not enough parts in data: '" + data + "'.");
+    // Rückmeldegebühr
+    public static final int TUITION_FEE = 312;
+
+    String[] gueltigeStudiengaenge = {"Medieninformatik", "Technische Informatik",
+            "Druck- und Medientechnik","Screen Based Media"};
+
+    int semesterbeitrag;
+    /**
+     * This contructor parses a comma-separated row describing a student object.
+     *
+     * @param dataRow a comma-separated row describing a student object
+     */
+    // Z.B.:"Anna Alt,70001,Medieninformatik,312"
+    public Student(String dataRow) throws StudentParseException, NotPaidTuitionFeeException,
+            RegistrationNumberException, WrongCourseOfStudiesException, NumberFormatException {
+
+        // TODO: Here goes your code ...
+
+        String[] daten;
+        daten = dataRow.split(",");
+
+        //Auf korrekte Input prüfen
+        if (daten.length > 4) {
+            StudentParseException spE = new StudentParseException("StudentParseException:\n" +
+                    "Daten-Zeile kann nicht verarbeitet werden,\n" +
+                    "Es sind zuviele daten eingegeben worden.\n" +
+                    "Format:<Name Nachname>,<Martikelnummer>,<Studiengang>,<Beitrag>");
+            throw spE;
+        }
+        if (daten.length < 4) {
+            StudentParseException spE = new StudentParseException("StudentParseException:\n" +
+                    "Daten-Zeile kann nicht verarbeitet werden,\n" +
+                    "Es sind zuwenig daten eingegeben worden.\n" +
+                    "Format:<Name Nachname>,<Martikelnummer>,<Studiengang>,<Beitrag>");
+            throw spE;
+        }
+        // daten.length == 4
+
+
+        //die folgende if abfrage, habe ich mit ChatGPT gemacht (bzw. gefragt) :)
+        //[] für möglice Inputs
+        //A-Za-zÖÖÜäöü für alle mögliche buchstaben
+        //vor und nachname muss mindestens 5 buchstaben lang sein
+
+        if (daten[0].matches("[A-Za-zÄÖÜäöü ]+") && daten[0].length() >4) {
+            this.name = daten[0];
+        }else{
+            throw new RegistrationNameFormat("Die Name darf kein SonderZeichen enthalten");
+        }
+
+        try{
+            int martikelnummer = Integer.parseInt(daten[1]);
+            this.registrationNumber = martikelnummer;
+        }catch (NumberFormatException e){
+            throw new NumberFormatException("Martikelnummer ist nicht gueltig");
+        }
+
+        // überprüfung auf gültige Studiengang
+        this.courseOfStudies = daten[2];
+        boolean gueltigeStuidengang = false;
+        for (String studiengang : gueltigeStudiengaenge){
+            if (courseOfStudies.equals(studiengang)){
+                gueltigeStuidengang = true;
+                break;
+            }
+        }
+        if (!gueltigeStuidengang){
+            throw new WrongCourseOfStudiesException(courseOfStudies +
+                    " gehört nicht zu Fachbereich VI");
+        }
+
+        try {
+            this.semesterbeitrag = Integer.parseInt(daten[3]);
+        }catch (NumberFormatException e){
+            throw new NumberFormatException("Semsterbeitrag muss als ein Ganzzahlige " +
+                    "zahl gegeben werden");
+        }
+        /*
+
+        //---Auch möglich aber try catch ist einfacher-------------------------------
+        // die folgende if bediningung habe ich mit chatGPT gemacht :)
+        // die matches Mehode gibt ein boolean wert
+        // true wenn die Rex. stimmt
+        // \d  ==> eine Ziffer von 0 bis
+        // erste \ verwendet Java als Sonderzeichen in Strings9
+        // +   ==> mindestens einmal, beliebig oft
+
+
+        if (!daten[3].matches("\\d+")) {
+            NumberFormatException nfE = new NumberFormatException("NumberFormatException:\n" +
+                    "ungültige Semesterbeitrag, Die Format stimmt nicht");
+        }
+
+        */
+
+        if (Integer.parseInt(daten[3]) != 312) {
+            throw new NotPaidTuitionFeeException(
+                    "Semesterbeitrag wurde nicht vollständig bezahlt."
+            );
+        }
+
+    }
+    public String getName() {
+        return name;
     }
 
-    name = parts[0];
-
-    try {
-      registrationNumber = Integer.parseInt(parts[1]);
-    } catch (NumberFormatException e) {
-      throw new RegistrationNumberException(
-          "Not a valid registration number in data: '" + data + "'.");
+    public void setName(String name) {
+        this.name = name;
     }
 
-    courseOfStudies = parts[2];
-
-    if (!courseOfStudies.equalsIgnoreCase("Medieninformatik") &&
-        !courseOfStudies.equalsIgnoreCase("Technische Informatik") &&
-        !courseOfStudies.equalsIgnoreCase("Druck- und Medientechnik") &&
-        !courseOfStudies.equalsIgnoreCase("Screen Based Media")) {
-      throw new WrongCourseOfStudiesException(
-          "Course of studies \"" + courseOfStudies + "\" does not belong to Fachbereich VI.");
+    public int getRegistrationNumber() {
+        return registrationNumber;
     }
 
-    int tuitionPaid = -1;
-    try {
-      tuitionPaid = Integer.parseInt(parts[3]);
-    } catch (NumberFormatException e) {
-      throw new StudentParseException("Wrong tuition paid in data: '" + data + "'.");
+    public void setRegistrationNumber(int registrationNumber) {
+        this.registrationNumber = registrationNumber;
     }
 
-    int toBePaid = TUITION_FEE - tuitionPaid;
-    if (toBePaid > 0) {
-      throw new NotPaidTuitionFeeException(
-          "Student still has to pay " + toBePaid + " € tuition fee.");
+    public String getCourseOfStudies() {
+        return courseOfStudies;
     }
-  }
 
-  public String getName() {
-    return name;
-  }
+    public void setCourseOfStudies(String courseOfStudies) {
+        this.courseOfStudies = courseOfStudies;
+    }
 
-  public void setName(String name) {
-    this.name = name;
-  }
 
-  public int getRegistrationNumber() {
-    return registrationNumber;
-  }
 
-  public void setRegistrationNumber(int registrationNumber) {
-    this.registrationNumber = registrationNumber;
-  }
+    @Override
+    public String toString() {
 
-  public String getCourseOfStudies() {
-    return courseOfStudies;
-  }
-
-  public void setCourseOfStudies(String courseOfStudies) {
-    this.courseOfStudies = courseOfStudies;
-  }
-
-  @Override
-  public String toString() {
-    return "Student [" +
-        "name='" + name +
-        ", registrationNumber=" + registrationNumber +
-        ", courseOfStudies='" + courseOfStudies +
-        ']';
-  }
+        return "Student{" +
+                "name='" + name + '\'' +
+                ", registrationNumber = " + registrationNumber + "\n" +
+                ", courseOfStudies = '" + courseOfStudies + "' \n" +
+                "Semesterbeitrag = " + semesterbeitrag + "\n" +
+                '}';
+    }
 }

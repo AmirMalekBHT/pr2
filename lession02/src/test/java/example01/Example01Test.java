@@ -17,9 +17,9 @@ class Example01Test {
   void testStandortKmStand() {
     Car car = new Car("Audi", "gelb", "Berlin", 10000); // Arrange
 
-    car.drive("Hamburg", 300);                           // Act
+    car.drive("Hamburg", 1);                           // Act
 
     assertEquals("Hamburg", car.getPosition());           // Assert
-    assertEquals(10300, car.getKmStatus());                // Assert
+    assertEquals(10001, car.getKmStatus());                // Assert
   }
 }

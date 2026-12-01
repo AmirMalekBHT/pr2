@@ -49,7 +49,7 @@ public class Lab1Main {
         Student student = new Student(datenZeile);
         students.add(student);
       }catch (StudentParseException | NotPaidTuitionFeeException | WrongCourseOfStudiesException
-              | RegistrationNumberException | NumberFormatException e){
+              | RegistrationNumberException | NumberFormatException |RegistrationNameFormat e){
         System.out.println("etwas ist schief gelaufen");
         System.out.println(e);
       }
