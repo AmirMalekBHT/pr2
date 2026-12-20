@@ -16,7 +16,6 @@ public abstract class AbstractBuch {
         this.typ = typ;
         this.preis = preis;
         this.auflage = auflage;
-
     }
 
     // Getter

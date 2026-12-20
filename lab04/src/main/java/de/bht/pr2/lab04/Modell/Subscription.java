@@ -10,12 +10,17 @@ public class Subscription implements Serializable{
         this.course = course;
     }
 
+    //Getter
     public Student getStudent() {
         return student;
     }
-
     public Course getCourse() {
         return course;
     }
 
+    //Setter
+    public void setStudent(Student student) { this.student = student; }
+    public void setCourse(Course course) {
+        this.course = course;
+    }
 }
