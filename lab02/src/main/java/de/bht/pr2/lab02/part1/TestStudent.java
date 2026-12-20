@@ -69,7 +69,6 @@ public class TestStudent {
                 () -> assertEquals(110757, s.getRegistrationNumber()),
                 () -> assertEquals("Medieninformatik", s.getCourseOfStudies())
         );
-
     }
 
     @Test

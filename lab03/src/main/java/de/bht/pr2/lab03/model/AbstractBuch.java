@@ -4,7 +4,6 @@ import java.util.Objects;
 
 public abstract class AbstractBuch {
 
-    // Gemeinsame Attribute
     private String titel;
     private String typ;
     private double preis;

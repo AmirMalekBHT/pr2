@@ -1,5 +1,7 @@
 package de.bht.pr2.lession04.example07;
 
+import java.util.*;
+
 /**
  * Collection als Attribut.
  *
@@ -18,6 +20,28 @@ public class MainProgramm7 {
 
   public static void main(String[] args) {
     Auto annasAuto = new Auto("rot", 4, true, AutoMarke.AUDI);
+    Auto BobsAuto = new Auto("blau", 2, true, AutoMarke.PORSCHE);
+    Auto ChrisAuto = new Auto("grün", 4, false, AutoMarke.AUDI);
+    Auto DanielsAuto = new Auto("gelb", 3, false, AutoMarke.MERCEDES_BENZ);
+
+    List<Auto> autos = new ArrayList<>();
+    autos.add(annasAuto);
+    autos.add(BobsAuto);
+    autos.add(ChrisAuto);
+    autos.add(DanielsAuto);
+
+    HashMap<String, List<Auto>> map = new HashMap<>();
+    for(Auto a : autos){
+      if (map.containsKey(a.getFarbe())){
+        List<Auto> c = map.get(a.getFarbe());
+        c.add(a);
+      }else {
+        List<Auto> c = new ArrayList<>();
+        c.add(a);
+        map.put(a.getFarbe(),c);
+      }
+      System.out.println(map);
+    }
 
     // Ersatzrad=true, Warndreieck=true, Eiskratzer=false
     System.out.println(annasAuto);
