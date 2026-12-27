@@ -9,10 +9,9 @@ public class ObjectSerde {
 
     public void serialize(Certificate certificate, String path) {
 
-        try (
-                FileOutputStream fos = new FileOutputStream(path);
-                ObjectOutputStream oos = new ObjectOutputStream(fos)){
-
+        try{
+            FileOutputStream fos = new FileOutputStream(path);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
             oos.writeObject(certificate);
 
         } catch (IOException e) {
@@ -23,9 +22,9 @@ public class ObjectSerde {
 
     public Certificate deserialize(String path) {
 
-        try (
-                FileInputStream fis = new FileInputStream(path);
-                ObjectInputStream ois = new ObjectInputStream(fis)){
+        try{
+            FileInputStream fis = new FileInputStream(path);
+            ObjectInputStream ois = new ObjectInputStream(fis);
 
             Certificate certificate = (Certificate) ois.readObject();
 
