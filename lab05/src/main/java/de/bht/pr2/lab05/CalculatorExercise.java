@@ -5,10 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -35,6 +32,10 @@ public class CalculatorExercise extends Application {
     private TextField operand2Field;
     private ComboBox<String> operatorCombo;
     private Label resultLabel;
+    private Label berechnungsHistorieText;
+    private ListView<String>  historie;
+    Button loescheHistorieButton;
+
 
     @Override
     public void start(Stage primaryStage) {
@@ -54,11 +55,23 @@ public class CalculatorExercise extends Application {
         // Ergebnis
         resultLabel = new Label("Ergebnis: ");
 
+        //Historie
+        berechnungsHistorieText = new Label("Berechnungs-Historie");
+        historie = new ListView<>();
+
+        //Historie löschen
+        loescheHistorieButton = new Button("Historie löschen");
+        loescheHistorieButton.setOnAction(e-> loescheHistorie());
+
+
         root.getChildren().addAll(
-            titleLabel,
-            inputGrid,
-            buttonBox,
-            resultLabel
+                titleLabel,
+                inputGrid,
+                buttonBox,
+                resultLabel,
+                berechnungsHistorieText,
+                historie,
+                loescheHistorieButton
         );
 
         Scene scene = new Scene(root, 400, 500);
@@ -84,7 +97,7 @@ public class CalculatorExercise extends Application {
         // Operator
         Label operatorLabel = new Label("Operator:");
         operatorCombo = new ComboBox<>(
-            FXCollections.observableArrayList("+", "-", "*", "/")
+            FXCollections.observableArrayList("+", "-", "*", "/", "%","^")
         );
         operatorCombo.setValue("+");
         operatorCombo.setPrefWidth(150);
@@ -110,10 +123,35 @@ public class CalculatorExercise extends Application {
         calculateButton.setOnAction(e -> calculate());
 
         Button clearButton = new Button("Löschen");
+        clearButton.setOnAction(e -> loescheEinAusgabe());
 
         buttonBox.getChildren().addAll(calculateButton, clearButton);
         return buttonBox;
     }
+    /**
+     * löscht die Eingabe und die Ausgabe
+     */
+    private void loescheEinAusgabe(){
+        try{
+            operand1Field.setText("");
+            operand2Field.setText("");
+            resultLabel.setText("Ergebnis: ");
+        }catch(Exception e) {
+            e.getMessage();
+        }
+    }
+    /**
+     * löscht die Historie
+     */
+    private void loescheHistorie(){
+        try{
+            historie.getItems().clear();
+
+        }catch(Exception e) {
+            e.getMessage();
+        }
+    }
+
 
     /**
      * Führt die Berechnung durch.
@@ -136,6 +174,8 @@ public class CalculatorExercise extends Application {
                 case "+" -> num1 + num2;
                 case "-" -> num1 - num2;
                 case "*" -> num1 * num2;
+                case "%" -> num1 % num2;
+                case "^" -> Math.pow(num1,num2);
                 case "/" -> {
                     if (num2 == 0) {
                         throw new ArithmeticException("Division durch 0!");
@@ -148,6 +188,7 @@ public class CalculatorExercise extends Application {
             // Ergebnis anzeigen
             String calculation = formatResult(num1, operator, num2, result);
             resultLabel.setText("Ergebnis: " + calculation);
+            historie.getItems().add(calculation);
 
 
         } catch (NumberFormatException e) {
@@ -155,6 +196,7 @@ public class CalculatorExercise extends Application {
         } catch (ArithmeticException e) {
             showError(e.getMessage());
         }
+
     }
 
     /**
