@@ -1,5 +1,6 @@
 package de.bht.pr2.lab04.Modell;
 import java.io.Serializable;
+import static java.util.Objects.hash;
 
 public class Course implements Serializable{
     private String name;
@@ -9,11 +10,33 @@ public class Course implements Serializable{
         this.name = name;
         this.studyCourse = studiengang;
     }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj instanceof Course) {
+            Course c = (Course) obj;
+
+
+            return this.getName().equals(c.getName());
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return hash(name, studyCourse);
+        }
 
     @Override
     public String toString() {
         return "name = " + name + ", studyCourse = " + studyCourse;
     }
+
+
 
     public void setName(String name) {
         this.name = name;

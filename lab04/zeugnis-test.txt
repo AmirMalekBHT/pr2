@@ -1,0 +1,6 @@
+Zeugnis
+Name: Amir Malek
+Matrikelnummer: 110757
+
+Programmierung 2: 1.7
+Mathematik 1: 2.3
